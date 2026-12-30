@@ -1,0 +1,5 @@
+/resume/
+.publish/
+out/
+context/
+public/*.png

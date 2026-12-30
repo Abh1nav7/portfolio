@@ -1,0 +1,36 @@
+{
+  "name": "void-archive",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://abh1nav7.github.io/portfolio/",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "build:pages": "GITHUB_PAGES=true next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "lucide-react": "0.511.0",
+    "next": "16.3.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "22.20.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.5",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "semver@^7": "7.8.5",
+    "ignore@^7": "7.0.9",
+    "tslib": "2.8.1"
+  }
+}

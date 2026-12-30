@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.publish/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel/
+/resume/
+public/*.png
