@@ -7,7 +7,7 @@ import { Motion } from "@/components/animations/Motion";
 import { profile } from "@/data/profile";
 import { site } from "@/lib/site";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: site.href } };
 
 export default function Home() {
   const person = {

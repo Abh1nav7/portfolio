@@ -1,3 +1,5 @@
+import { publicPath } from "@/lib/site";
+
 export const profile = {
   name: "Abhinav Dadwal",
   role: "AI & Software Developer",
@@ -6,7 +8,7 @@ export const profile = {
   github: "https://github.com/Abh1nav7",
   linkedin: "https://linkedin.com/in/abhinav-dadwal",
   credly: "https://www.credly.com/users/abhinav-dadwal",
-  resume: "/resume/AbhinavDadwal.pdf",
+  resume: process.env.NEXT_PUBLIC_RESUME_URL,
   university: "Chitkara University",
   location: "Rajpura, Punjab, India",
   degree: "B.E. in Computer Science & Engineering",
@@ -23,7 +25,7 @@ export const credentials = [
 ] as const;
 
 export const art = {
-  hero: "/images/hero.webp",
-  heroStill: "/images/hero-still.jpg",
-  katana: "/images/wallhaven-qrow67_1920x1080.webp",
+  hero: publicPath("/images/hero.webp"),
+  heroStill: publicPath("/images/hero-still.jpg"),
+  katana: publicPath("/images/wallhaven-qrow67_1920x1080.webp"),
 };

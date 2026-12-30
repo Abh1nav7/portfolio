@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: site,
   title: {default: title, template: "%s — Abhinav Dadwal"},
   description,
-  openGraph: { title, description, type: "website", images: [art.heroStill] },
+  openGraph: { title, description, type: "website", images: [new URL(art.heroStill, site)] },
   twitter: { card: "summary_large_image" },
 };
 

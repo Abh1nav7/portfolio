@@ -2,9 +2,11 @@
   "name": "void-archive",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://abh1nav7.github.io/portfolio/",
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "build:pages": "GITHUB_PAGES=true next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"

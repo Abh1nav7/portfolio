@@ -45,7 +45,7 @@ svg.lucide { stroke-width: 1.65; flex: none; }
   width: clamp(365px, min(41vw, 65svh), 880px); position: relative;
   margin: clamp(23px, 3.4svh, 48px) 0 clamp(20px, 2.9svh, 40px);
 }
-.wordmark::after { position: absolute; content: ""; inset: 0; background: url(/images/grain.webp); mix-blend-mode: multiply; opacity: .9; }
+.wordmark::after { position: absolute; content: ""; inset: 0; background: url(../public/images/grain.webp); mix-blend-mode: multiply; opacity: .9; }
 .wordmark svg { width: 100%; }
 .tagline { font-size: clamp(15px, 1.22vw, 22px); letter-spacing: .11em; }
 .bio, .motto { font-size: clamp(15px,1.16vw,21px); color: #acaba7; line-height: 1.55; }

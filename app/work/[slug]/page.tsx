@@ -7,6 +7,7 @@ import { Diagram } from "@/components/projects/Diagram";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { projects } from "@/data/projects";
 import { art } from "@/data/profile";
+import { publicPath, site } from "@/lib/site";
 
 type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
@@ -19,11 +20,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return {
     title: project.name,
     description: project.description,
-    alternates: {canonical: "/work/" + slug},
+    alternates: {canonical: new URL(`work/${slug}/`, site).href},
     openGraph: {
       title: project.name + " — Abhinav Dadwal",
       description: project.description,
-      images: [project.screenshot?.src || art.katana],
+      images: [new URL(project.screenshot ? publicPath(project.screenshot.src) : art.katana, site)],
     },
   };
 }
@@ -45,7 +46,7 @@ export default async function CaseStudy({ params }: Props) {
           <p className="overview">{project.description}</p>
           <ProjectLinks project={project}/>
         </header>
-        {project.screenshot && <Image {...project.screenshot} alt={project.screenshot.alt}/>}
+        {project.screenshot && <Image {...project.screenshot} src={publicPath(project.screenshot.src)} alt={project.screenshot.alt}/>}
         <div className="case-grid">
           <div>
             {[

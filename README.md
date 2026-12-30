@@ -12,9 +12,20 @@ Use Node.js 24 and npm. From the project root, run `npm ci` and `npm run dev`, t
 | `npm run lint` | Check the source with ESLint |
 | `npm run typecheck` | Generate route types and check TypeScript |
 | `npm run build` | Build optimized pages |
+| `npm run build:pages` | Export the GitHub Pages site to `out/` |
 | `npm start` | Serve the production build |
 
 Desktop motion loads GSAP 3.13.0 and ScrollTrigger from jsDelivr. Allow `https://cdn.jsdelivr.net` in any script policy. When unavailable, browsers with CSS view timelines provide the hero fade and blade reveal. Other browsers show the art immediately. Reduced motion skips these effects. Geist comes from the pinned Next package and JetBrains Mono from Fontsource. Both fonts are served locally. Verify the local Geist path in `app/layout.tsx` when upgrading Next.
+
+## Publish on GitHub Pages
+
+The `homepage` field in `package.json` sets the public URL to [https://abh1nav7.github.io/portfolio/](https://abh1nav7.github.io/portfolio/). The Pages build reads its pathname to set the Next.js base path. Local development and the regular production build still use the domain root.
+
+1. In [repository Pages settings](https://github.com/Abh1nav7/portfolio/settings/pages), select **GitHub Actions** under **Build and deployment → Source**.
+2. Push the source files and `.github/workflows/pages.yml` to `main`. The workflow runs `npm ci` and `npm run build:pages` with Node.js 24 and publishes the exported files. Leave `out/` out of version control.
+3. Check [the deployment runs](https://github.com/Abh1nav7/portfolio/actions/workflows/pages.yml). To republish the current commit, select **Run workflow** on `main`.
+
+To change the repository name, update `homepage` and keep the trailing slash. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Publish on Vercel
 
@@ -30,7 +41,7 @@ Desktop motion loads GSAP 3.13.0 and ScrollTrigger from jsDelivr. Allow `https:/
 - `data/projects.ts` drives the archive, individual pages and sitemap. Each step gives the diagram label and selection text. By default the nodes follow a zigzag. For a branching diagram, provide zero-based pairs of node indexes as `edges`.
 - No application screenshots were supplied. The archive uses technical diagrams. To add a real screenshot, put it under `public/images/projects/` and add a `screenshot` object with `src`, `alt`, `width` and `height` to its project. Use the public path starting with `/images/`.
 - The résumé provides three repositories, two live demos and a Credly profile. SWEPilot’s supplied demo uses HTTP. No demo URL was provided for the student project and there are no individual verification URLs. Omit unavailable optional links.
-- Replace `public/resume/AbhinavDadwal.pdf` with a reviewed, phone-free copy. Keep the private original under `resume/`, outside the public directory. Check visible text, embedded links and metadata each time. The original PDF and source PNG files are excluded from Git and Vercel uploads.
+- Add a reviewed, phone-free copy at `public/resume/AbhinavDadwal.pdf` and rebuild to show the résumé download buttons. They stay hidden when the file is missing. Keep the private original under `resume/`, outside the public directory. Check visible text, embedded links and metadata each time. The original PDF and source PNG files are excluded from Git and Vercel uploads.
 - `app/icon.svg` supplies the monogram. The name is custom SVG lettering in `components/ui/Wordmark.tsx`. Update the accessible name at the same time as the paths.
 
 ## Artwork

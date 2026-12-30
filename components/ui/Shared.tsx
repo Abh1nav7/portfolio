@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
+import { publicPath } from "@/lib/site";
 
 export function Insignia() {
-  return <Image src="/icon.svg" alt="" width={54} height={38} unoptimized />;
+  return <Image src={publicPath("/icon.svg")} alt="" width={54} height={38} unoptimized />;
 }
 
 export function ResumeLink() {
+  if (!profile.resume) return null;
   return <a className="resume link" href={profile.resume} download><Download size={16} />Download résumé</a>;
 }
 
