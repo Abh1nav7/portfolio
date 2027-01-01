@@ -8,11 +8,12 @@ import { skills, craft } from "@/data/skills";
 import { projects } from "@/data/projects";
 
 const commands = new Map([
-  ["help", "about  skills  projects  github  contact  clear  exit"],
+  ["help", "about  skills  projects  github  leetcode  contact  clear  exit"],
   ["about", profile.name + " — " + profile.bio],
   ["skills", [...skills, craft].map(group => group.items.join(", ")).join("\n")],
   ["projects", projects.map(p => p.name).join("\n")],
   ["github", profile.github],
+  ["leetcode", profile.leetcode],
   ["contact", profile.email],
 ]);
 

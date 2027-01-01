@@ -7,6 +7,7 @@ export const profile = {
   email: "abhinavdadwal112@gmail.com",
   github: "https://github.com/Abh1nav7",
   linkedin: "https://linkedin.com/in/abhinav-dadwal",
+  leetcode: "https://leetcode.com/u/AbhinavDadwal/",
   credly: "https://www.credly.com/users/abhinav-dadwal",
   resume: publicPath("/resume/AbhinavDadwal.pdf"),
   university: "Chitkara University",

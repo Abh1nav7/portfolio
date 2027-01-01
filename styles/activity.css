@@ -2,6 +2,7 @@
   position: relative; border-block: 1px solid #353535; padding: 22px 0 28px;
   min-height: calc(175px + max(100px, 11vw));
 }
+.calendar-wrap + .calendar-wrap { border-top: 0; }
 .calendar-wrap > .link { position: absolute; top: 22px; right: 0; }
 .calendar figcaption { display: flex; align-items: center; min-height: 44px; font-size: clamp(17px, 1.45vw, 26px); }
 .calendar-status { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 80px; color: var(--muted); }
